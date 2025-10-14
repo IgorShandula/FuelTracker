@@ -1,0 +1,66 @@
+
+spring:
+  application:
+    name: fuel-tracker
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/userdb}
+    username: ${SPRING_DATASOURCE_USERNAME:admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:admin123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:validate}
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+  liquibase:
+    change-log: classpath:db/changelog/database-change-log.yml
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: classpath:backend.p12
+    key-store-type: PKCS12
+    key-store-password: changeit
+    key-alias: fueltracker
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+
+logging:
+  level:
+#    root: DEBUG
+    com.example.fueltracker: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+
+app:
+  frontend:
+    origin: http://localhost:3000
+  auth:
+    cookieName: SESSION
+    cookieSecure: true
+    cookieSameSite: None
+    jwtSecret: ${APP_AUTH_JWTSECRET}
+    jwtTtlMillis: 3600000
+  recaptcha:
+    secret: ${APP_RECAPTCHA_SECRET:}
+    threshold: 0.5

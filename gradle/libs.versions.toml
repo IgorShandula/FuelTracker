@@ -1,0 +1,36 @@
+[versions]
+java = "21"
+spring-boot = "3.3.3"
+spring-dependency-management = "1.1.6"
+postgresql = "42.7.3"
+liquibase = "4.27.0"
+h2 = "2.2.224"
+lombok = "1.18.38"
+jjwt = "0.11.5"
+
+[libraries]
+# Spring boot
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+
+# DB
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+liquibase-core = { module = "org.liquibase:liquibase-core", version.ref = "liquibase" }
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+
+# Lombok
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" } # Add this line for Lombok library
+
+# JWT
+jjwt-api = { module = "io.jsonwebtoken:jjwt-api", version.ref = "jjwt" }
+jjwt-impl = { module = "io.jsonwebtoken:jjwt-impl", version.ref = "jjwt" }
+jjwt-jackson = { module = "io.jsonwebtoken:jjwt-jackson", version.ref = "jjwt" }
+
+# Test
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+
+[plugins]
+spring-boot = {id = "org.springframework.boot", version.ref = "spring-boot"}
+spring-dependency-management = {id = "io.spring.dependency-management", version.ref = "spring-dependency-management"}

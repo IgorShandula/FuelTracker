@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 02-insert-sample-data
+      author: developer
+      context: dev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: display_name
+                  value: "John Doe"
+              - column:
+                  name: email
+                  value: "john.doe@example.com"
+              - column:
+                  name: password_hash
+                  value: "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYVh.ow6SMO"
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: display_name
+                  value: "Jane Smith"
+              - column:
+                  name: email
+                  value: "jane.smith@example.com"
+              - column:
+                  name: password_hash
+                  value: "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYVh.ow6SMO"
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: display_name
+                  value: "Bob Johnson"
+              - column:
+                  name: email
+                  value: "bob.johnson@example.com"
+              - column:
+                  name: password_hash
+                  value: "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYVh.ow6SMO"
+      rollback:
+        - delete:
+            tableName: users
+            where: "email IN ('john.doe@example.com', 'jane.smith@example.com', 'bob.johnson@example.com')"
